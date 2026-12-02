@@ -1,0 +1,16 @@
+# Falsos positivos permitidos — ninguno de estos es un secreto real
+# Cada patrón está anclado a su fichero para no permitir el mismo texto en otros sitios
+
+# Este propio fichero contiene los textos permitidos (si no, se bloquearía a sí mismo)
+^\.gitallowed:
+
+# .env.example: plantilla con valores de ejemplo/vacíos
+^\.env\.example:[0-9]+:JWT_SECRET=change_this_in_production$
+^\.env\.example:[0-9]+:API_KEY=$
+
+# docs: guía de variables de entorno con valores de ejemplo y placeholders
+^docs/datos necesarios para el \.env\.md:[0-9]+:JWT_SECRET=tu_clave_secreta_jwt_muy_larga_y_segura$
+^docs/datos necesarios para el \.env\.md:[0-9]+:CSRF_SECRET=tu_clave_secreta_csrf_muy_larga$
+^docs/datos necesarios para el \.env\.md:[0-9]+:JWT_SECRET=dev-secret-key-muy-segura-32-caracteres-minimo$
+^docs/datos necesarios para el \.env\.md:[0-9]+:CSRF_SECRET=dev-csrf-secret-32-caracteres-minimo$
+^docs/datos necesarios para el \.env\.md:[0-9]+:(JWT|CSRF)_SECRET=<generar con: openssl rand -base64 32>$

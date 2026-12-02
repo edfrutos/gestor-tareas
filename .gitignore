@@ -60,6 +60,19 @@ copilot-messages.log
 
 # System files
 .DS_Store
+# Icono personalizado de carpeta en macOS (nombre real: "Icon" + retorno de carro)
+Icon[]
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+.localized
+Thumbs.db
+desktop.ini
 .project/attachments/files/**
 node_modules
 

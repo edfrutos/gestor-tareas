@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -e
 
+# git-secrets: bloquear secretos antes de ejecutar los tests.
+# Usa la copia parcheada (~/.local/bin) aunque el cliente Git no la tenga en PATH.
+echo "🔐 Scanning for secrets..."
+PATH="$HOME/.local/bin:$PATH" git secrets --pre_commit_hook -- "$@"
+
 # Tests: en macOS forzar Node arm64 (evita conflicto sqlite3 arm64 vs x86_64)
 echo "🧪 Running validation tests..."
 case "$(uname -s)" in
