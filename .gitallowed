@@ -1,6 +1,9 @@
 # Falsos positivos permitidos — ninguno de estos es un secreto real
 # Cada patrón está anclado a su fichero para no permitir el mismo texto en otros sitios
 
+# Este propio fichero contiene los textos permitidos (si no, se bloquearía a sí mismo)
+^\.gitallowed:
+
 # .env.example: plantilla con valores de ejemplo/vacíos
 ^\.env\.example:[0-9]+:JWT_SECRET=change_this_in_production$
 ^\.env\.example:[0-9]+:API_KEY=$
